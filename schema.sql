@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS training_documents (space TEXT NOT NULL, doc TEXT NOT NULL, body TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY(space,doc));
+CREATE TABLE IF NOT EXISTS pt_agent_link (name TEXT PRIMARY KEY, space TEXT NOT NULL, linked_at INTEGER NOT NULL);

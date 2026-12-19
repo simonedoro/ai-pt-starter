@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+const origin='https://example.com';
+const env={APP_CODE:'test-only-code',SESSION_SECRET:'test-only-secret-that-is-over-32-characters',LOGIN_LIMIT:{limit:async()=>({success:true})},ASSETS:{fetch:async()=>new Response('protected app')}};
+const request=(path,options)=>new Request(origin+path,options);
+assert.equal((await worker.fetch(request('/pt/'),{})).status,503);
+assert.equal((await worker.fetch(request('/pt/'),env)).status,200);
+assert.equal((await worker.fetch(request('/pt/library.json'),env)).status,401);
+assert.equal((await worker.fetch(request('/pt/login',{method:'POST',headers:{Origin:'https://other.test'},body:'code=test-only-code'}),env)).status,403);
+const post=code=>request('/pt/login',{method:'POST',headers:{Origin:origin},body:new URLSearchParams({code})});
+assert.equal((await worker.fetch(post('wrong'),env)).status,401);
+const signed=await worker.fetch(post('test-only-code'),env);assert.equal(signed.status,303);
+const cookie=signed.headers.get('set-cookie').split(';')[0];
+assert.equal((await worker.fetch(request('/pt/',{headers:{Cookie:cookie}}),env)).status,200);
+assert.equal(await(await worker.fetch(request('/pt/',{headers:{Cookie:cookie}}),env)).text(),'protected app');
+assert.equal((await worker.fetch(request('/pt/library.json',{headers:{Cookie:cookie+'tampered'}}),env)).status,401);
+assert.equal((await worker.fetch(post('test-only-code'),{...env,LOGIN_LIMIT:{limit:async()=>({success:false})}})).status,429);
+console.log('PASS: missing secrets, login, protected assets, origin, bad code, cookie tampering and rate limit');
