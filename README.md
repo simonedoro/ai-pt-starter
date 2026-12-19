@@ -1,8 +1,16 @@
-# AI PT Starter
+# AI PT — build your own AI personal trainer
 
-A phone-first workout tracker you can set up with your own ChatGPT or Claude account. Define your objectives, previous training, equipment, schedule and preferences, then use your AI personal trainer to prescribe the week.
+[Get started](https://simonedoro.github.io/ai-pt-starter/) · [ChatGPT guide](docs/CHATGPT.md) · [Claude guide](docs/CLAUDE.md) · [Create your own copy](https://github.com/simonedoro/ai-pt-starter/generate)
 
-This is a fresh starter repository. It contains no original user's training logs, personal plan, profile, access code, account credentials, hosting identifiers or private Git history. Your completed workouts belong in your private storage, not in a fork or commit.
+![AI PT: your goals, your week, your personal trainer](docs/social-preview.png)
+
+Start with your objectives, previous training and the week you actually have. Use your own ChatGPT or Claude account to build a workout plan, follow it on your phone, and bring confirmed results into the next review.
+
+AI PT is an open-source starter for that workflow: a Monday-to-Sunday calendar, clear session focus, editable weights and reps, a timer and an explicit recording receipt. It begins with your own setup, not someone else's training history.
+
+**Prepare your brief on the [public project page](https://simonedoro.github.io/ai-pt-starter/), then follow the guide for your AI account.**
+
+The source code is free. AI subscriptions, hosting and exercise-media licensing may have separate costs. A subscription does not automatically connect a website to your conversations; automatic plan updates require a configured private connection.
 
 ## Start here
 

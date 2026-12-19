@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://simonedoro.github.io/ai-pt-starter/sitemap.xml

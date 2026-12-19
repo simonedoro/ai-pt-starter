@@ -1,0 +1,10 @@
+# AI PT
+
+AI PT is an open-source workout planning and tracking starter for people using their own ChatGPT or Claude account. It is not a hosted AI-agent subscription or a medical service.
+
+- [Overview and private brief builder](https://simonedoro.github.io/ai-pt-starter/)
+- [ChatGPT workout planner setup](https://simonedoro.github.io/ai-pt-starter/chatgpt-workout-planner.html)
+- [Claude personal trainer setup](https://simonedoro.github.io/ai-pt-starter/claude-personal-trainer.html)
+- [Source and full setup guides](https://github.com/simonedoro/ai-pt-starter)
+
+Source code and exercise metadata have MIT licenses. Gym visual GIFs are excluded and require their own permission. AI account, hosting and private progress connections must be configured by each user. There are no verified user counts, ratings or outcome claims.
